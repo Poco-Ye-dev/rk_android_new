@@ -74,3 +74,23 @@ adb reboot
 ```
 需要外部加载usb驱动
 ```
+
+4、android14 LE Extended Advertising Report Event发现不了
+
+```
+~/rk3576_android14.0_sdk/packages/modules/Bluetooth$ git diff
+diff --git a/system/gd/hci/controller.cc b/system/gd/hci/controller.cc
+index c08ecab9d5..f5a5128357 100644
+--- a/system/gd/hci/controller.cc
++++ b/system/gd/hci/controller.cc
+@@ -74,7 +74,7 @@ struct Controller::impl {
+                                              std::move(features_promise)));
+     features_future.wait();
+
+-    le_set_event_mask(MaskLeEventMask(local_version_information_.hci_version_, kDefaultLeEventMask));
++    le_set_event_mask(MaskLeEventMask(local_version_information_.hci_version_, kDefaultLeEventMask)|0x1000);
+
+     hci_->EnqueueCommand(ReadBufferSizeBuilder::Create(),
+                          handler->BindOnceOn(this, &Controller::impl::read_buffer_size_complete_handler));
+```
+

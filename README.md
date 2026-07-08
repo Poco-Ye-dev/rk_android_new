@@ -94,3 +94,16 @@ index c08ecab9d5..f5a5128357 100644
                           handler->BindOnceOn(this, &Controller::impl::read_buffer_size_complete_handler));
 ```
 
+5、安卓9.0 A2DP SINK丢失回连补丁
+
+```
+典型场景 | Box/STB/车机：一边连手机收音乐（Sink），一边连蓝牙 音箱放本地音频（Source
+安卓9.0 A2DP SINK丢失回连补丁如下。然后实现上也是不和A2DP source冲突的：
+https://10.10.10.29/c/android/platform/packages/apps/Bluetooth/+/306741
+https://10.10.10.29/c/android/platform/system/bt/+/303817
+
+ Feature #638095: 【型号：S828E】【芯片：RK3576 】【Android16.0 SSI+Android14.0 GRF】希望SDK 可以支持蓝牙推歌的功能 已添加
+```
+
+
+

@@ -105,5 +105,42 @@ https://10.10.10.29/c/android/platform/system/bt/+/303817
  Feature #638095: 【型号：S828E】【芯片：RK3576 】【Android16.0 SSI+Android14.0 GRF】希望SDK 可以支持蓝牙推歌的功能 已添加
 ```
 
+6、android 14概率回连不上
+
+```c
+~/rk3576/sdk/packages/modules/Bluetooth$ git diff .
+diff --git a/android/app/src/com/android/bluetooth/btservice/ActiveDeviceManager.java b/android/app/src/com/android/bluetooth/btservice/ActiveDeviceManager.java
+index e97ca82340..c0d1aec344 100644
+--- a/android/app/src/com/android/bluetooth/btservice/ActiveDeviceManager.java
++++ b/android/app/src/com/android/bluetooth/btservice/ActiveDeviceManager.java
+@@ -1145,9 +1145,9 @@ class ActiveDeviceManager {
+         if (DBG) {
+             Log.d(TAG, "wiredAudioDeviceConnected");
+         }
+-        setA2dpActiveDevice(null, true);
+-        setHfpActiveDevice(null);
+-        setHearingAidActiveDevice(null, true);
+-        setLeAudioActiveDevice(null, true);
++        //setA2dpActiveDevice(null, true);
++       // setHfpActiveDevice(null);
++       // setHearingAidActiveDevice(null, true);
++       // setLeAudioActiveDevice(null, true);
+     }
+ }
+```
+
+7、休眠需要走reset的流程
+
+```
+setprop persist.bt.power.down true
+
+wifi设置->偏好设置->休眠期间保持wifi连接选择永不
+
+有一个wifisleep的功能
+WifiSleepController: onReceive, action=android.intent.action.SCREEN_OFF
+
+没有跑这个中途掉电起来没有一个reset的流程
+```
+
 
 
